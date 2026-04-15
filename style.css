@@ -1,0 +1,269 @@
+
+    
+        :root {
+            --primary: #2c7da0;
+            --primary-dark: #1f5068;
+            --secondary: #61a5c2;
+            --success: #2a9d8f;
+            --warning: #e9c46a;
+            --danger: #e76f51;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero {
+            padding: 60px 0;
+        }
+
+        .hero img {
+            border-radius: 20px;
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+
+        .trusted {
+            background: #0b2239;
+            color: white;
+            padding: 40px 0;
+        }
+
+        .card-custom {
+            border-radius: 20px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-dark {
+            background: #0b2239;
+            color: white;
+        }
+
+        .card-blue {
+            background: #3b6df6;
+            color: white;
+        }
+
+        .card-light {
+            background: #f8f9fa;
+            color: #1e2a3e;
+        }
+
+        .rounded-img {
+            border-radius: 25px;
+        }
+
+        /* Styles pour les cartes statistiques */
+        .stat-card {
+            background: white;
+            border-radius: 28px !important;
+            padding: 1.8rem !important;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: none !important;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        .big-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin: 15px 0;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary);
+            border: none;
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            color: white;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(44, 125, 160, 0.2);
+            color: white;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            border: 1px solid #eef2f6;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .star-rating i {
+            color: #f4b942;
+            font-size: 1rem;
+            margin-right: 2px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+
+        .btn-outline-secondary {
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-weight: 600;
+        }
+
+        /* Barres de progression */
+        .progress {
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 8px;
+        }
+
+        .progress-bar {
+            transition: width 1s ease-in-out;
+        }
+
+        /* Animation d'apparition au scroll */
+        .card-custom,
+        .stat-card,
+        .testimonial-card {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Délais d'animation */
+        .card-custom:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card-custom:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card-custom:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .testimonial-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .testimonial-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .testimonial-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .big-number {
+                font-size: 2.2rem;
+            }
+
+            .display-5 {
+                font-size: 1.8rem;
+            }
+
+            .display-6 {
+                font-size: 1.5rem;
+            }
+
+            .stat-card {
+                padding: 1.2rem !important;
+            }
+        }
+
+        /* Correction pour les images manquantes - fallback */
+        .carousel-item img {
+            background: linear-gradient(135deg, #2c7da0 0%, #61a5c2 100%);
+            min-height: 300px;
+            object-fit: cover;
+        }
+
+        .carousel-item img[src=""] {
+            content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%232c7da0"/><text x="200" y="150" text-anchor="middle" fill="white" font-size="20">Consultation médicale</text></svg>');
+        }
+    

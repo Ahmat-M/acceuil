@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Healthshimi | Santé mentale en ligne</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+<style>
+        /* Styles personnalisés pour la mise en forme */
+        .testimonial-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.12);
+        }
+        /* Zone des étoiles en bas de la carte */
+        .star-rating-bottom {
+            margin-top: auto;
+            padding-top: 1.2rem;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .star-rating-bottom i {
+            color: #ffc107;
+            font-size: 1rem;
+        }
+        .rating-value {
+            font-weight: 700;
+            color: #2d3748;
+            background: #f8f9fa;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+        .testimonial-text {
+            color: #2d3e50;
+            line-height: 1.5;
+            font-size: 0.98rem;
+            flex-grow: 1;
+        }
+        .client-photo {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .client-info strong {
+            font-size: 1rem;
+            color: #1e2a3a;
+        }
+        .client-info small {
+            font-size: 0.75rem;
+        }
+        /* Logo en haut de la section */
+        .section-logo {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .logo-img {
+            max-height: 70px;
+            width: auto;
+        }
+        .badge-custom {
+            background-color: #f8f9fc;
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge-custom i {
+            color: #ffb800;
+        }
+        /* Petite adaptation responsive */
+        @media (max-width: 768px) {
+            .testimonial-card {
+                padding: 1.3rem;
+            }
+            .client-photo {
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="#" style="color: var(--primary);">plateforme</a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#">A propos de nous</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#">Services</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#">Articles</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#">Rendezvous</a></li>
+                    <li class="nav-item"><a class="nav-link fw-semibold" href="#">Contact</a></li>
+                   
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <!-- HERO -->
+    <section class="hero container">
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+                <h1 class="fw-bold display-4">
+                    Consultez votre santé et celle de votre famille avec Healthshimi
+                </h1>
+
+                <p class="text-muted lead">
+                    Obtenez une assistance personnalisée avec les meilleurs spécialistes en ligne.
+                </p>
+
+                <button class="btn btn-primary me-2">Commencer →</button>
+                <button class="btn btn-outline-secondary">Voir plus →</button>
+
+                <div class="mt-4 d-flex gap-3">
+                    <div class="p-3 shadow rounded-4 text-center">
+                        <i class="fas fa-brain fa-2x text-primary mb-2"></i>
+                        <div class="fw-bold fs-4">1 040+</div>
+                        <small class="text-muted">Troubles mentaux</small>
+                    </div>
+                    <div class="p-3 shadow rounded-4 text-center">
+                        <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                        <div class="fw-bold fs-4">200k+</div>
+                        <small class="text-muted">Membres actifs</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 position-relative">
+
+                <!-- CAROUSEL -->
+                <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner rounded-4">
+
+                        <!-- IMAGE 1 -->
+                        <div class="carousel-item active">
+                            <img src="images/medecin1.jpg" class="d-block w-100" alt="Consultation médicale 1">
+                        </div>
+
+                        <!-- IMAGE 2 -->
+                        <div class="carousel-item">
+                            <img src="images/medecin2.jpg" class="d-block w-100" alt="Consultation médicale 2">
+                        </div>
+
+                        <!-- IMAGE 3 -->
+                        <div class="carousel-item">
+                            <img src="images/medecin3.jpg" class="d-block w-100" alt="Consultation médicale 3">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="overlay">
+                    <i class="fas fa-video me-2"></i>Consultation médicale
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="trusted text-center">
+        <p class="mb-0 fw-semibold">Approuvé par plus de 1000 équipes et entreprises modernes</p>
+
+        <div class="d-flex justify-content-center gap-5 mt-3 flex-wrap">
+            <span class="fw-bold">PAPERZ</span>
+            <span class="fw-bold">Dorfus</span>
+            <span class="fw-bold">Martino</span>
+            <span class="fw-bold">Square</span>
+            <span class="fw-bold">Gobona</span>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="container py-5">
+        <h2 class="mb-4 fw-bold text-center">86% de nos membres s'améliorent en 12 semaines</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card-custom card-dark">
+                    <i class="fas fa-hand-holding-heart fa-3x mb-3"></i>
+                    <h5>Suivi personnalisé</h5>
+                    <p>Un accompagnement du début à la fin avec un professionnel dédié</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-custom card-blue">
+                    <i class="fas fa-calendar-check fa-3x mb-3"></i>
+                    <h5>Rendez-vous en 24h</h5>
+                    <p>Assistance rapide et efficace par téléphone ou chat</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card-custom card-light">
+                    <i class="fas fa-chalkboard-user fa-3x mb-3" style="color: var(--primary);"></i>
+                    <h5>Plans personnalisés</h5>
+                    <p>Adaptés à vos besoins spécifiques pour une réussite garantie</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="container py-5">
+        <div class="row align-items-center g-5">
+
+            <div class="col-md-6">
+                <img src="images/55.jpg" class="img-fluid rounded-4 shadow" alt="Résultats">
+            </div>
+
+            <div class="col-md-6">
+                <h2 class="fw-bold">Des résultats basés sur la performance</h2>
+                <p class="text-muted lead">
+                    Choisissez traitement, thérapie ou les deux. Votre expert vous garantit un suivi basé sur les
+                    données.
+                </p>
+                <button class="btn btn-primary">En savoir plus →</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- SECTION 3 : STATISTIQUES (85%, 62%, 94%, 76%) - EN FRANÇAIS AVEC ICÔNES -->
+    <!-- ===================== -->
+    <section class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-6">Nos résultats parlent d'eux-mêmes</h2>
+            <p class="text-muted lead">Des données probantes sur l'efficacité de nos traitements</p>
+        </div>
+        <div class="row g-4 text-center justify-content-center">
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card p-4 rounded-4">
+                    <div class="mb-3">
+                        <i class="fas fa-chart-line fa-3x" style="color: var(--primary);"></i>
+                    </div>
+                    <div class="big-number fw-bold" style="color: var(--primary);">85%</div>
+                    <p class="mb-0 fw-medium mt-2">de nos membres commencent avec des symptômes modérés à sévères</p>
+                    <div class="mt-3">
+                        <div class="progress rounded-pill">
+                            <div class="progress-bar bg-primary rounded-pill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card p-4 rounded-4">
+                    <div class="mb-3">
+                        <i class="fas fa-heartbeat fa-3x" style="color: var(--danger);"></i>
+                    </div>
+                    <div class="big-number fw-bold" style="color: var(--danger);">62%</div>
+                    <p class="mb-0 fw-medium mt-2">de nos membres commencent avec des idées suicidaires</p>
+                    <div class="mt-3">
+                        <div class="progress rounded-pill">
+                            <div class="progress-bar bg-danger rounded-pill" style="width: 62%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card p-4 rounded-4">
+                    <div class="mb-3">
+                        <i class="fas fa-smile-wink fa-3x" style="color: var(--success);"></i>
+                    </div>
+                    <div class="big-number fw-bold" style="color: var(--success);">94%</div>
+                    <p class="mb-0 fw-medium mt-2">de nos membres se sentent nettement mieux en seulement 12 semaines
+                    </p>
+                    <div class="mt-3">
+                        <div class="progress rounded-pill">
+                            <div class="progress-bar bg-success rounded-pill" style="width: 94%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-card p-4 rounded-4">
+                    <div class="mb-3">
+                        <i class="fas fa-trophy fa-3x" style="color: var(--warning);"></i>
+                    </div>
+                    <div class="big-number fw-bold" style="color: var(--warning);">76%</div>
+                    <p class="mb-0 fw-medium mt-2">de nos membres atteignent un niveau de rémission en 12 semaines</p>
+                    <div class="mt-3">
+                        <div class="progress rounded-pill">
+                            <div class="progress-bar bg-warning rounded-pill" style="width: 76%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- SECTION 4 : PRESTATAIRES DE CLASSE MONDIALE -->
+    <!-- ===================== -->
+    <section class="container my-5 py-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h2 class="fw-bold display-5">Des prestataires de classe mondiale.<br><span
+                        style="color: var(--primary);">Des soins d'exception.</span></h2>
+                <p class="lead text-muted mt-3">Connectez-vous avec des thérapeutes et psychiatres experts qui placent
+                    vos besoins en premier. Notre réseau national vous garantit le meilleur des soins en santé mentale.
+                </p>
+                <a href="#" class="btn btn-primary-custom mt-2 mb-4">Rencontrer nos prestataires →</a>
+                <div class="mt-3 d-flex flex-column gap-3">
+                    <div><i class="fas fa-question-circle fa-fw text-primary me-3"></i> Nous sommes prêts à vous aider
+                        pour les questions techniques pendant le processus de consultation</div>
+                    <div><i class="fas fa-users fa-fw text-primary me-3"></i> La consultation en face à face est plus
+                        efficace que les autres plateformes</div>
+                    <div><i class="fas fa-chart-line fa-fw text-primary me-3"></i> Portefeuille de science des données
+                        et de médecine de chaque doctorat chez Healthshimi</div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="bg-light rounded-5 p-4 shadow-sm">
+                    <i class="fas fa-stethoscope fa-4x text-primary mb-3"></i>
+                    <h5 class="fw-semibold">Soins dirigés par des doctorants</h5>
+                    <p>Basés sur des preuves, bienveillants et adaptés à vos besoins.</p>
+                    <div class="mt-3 p-3 bg-white rounded-4">
+                        <span class="badge bg-primary bg-opacity-10 text-primary p-2">⭐ Top 1% du réseau de santé
+                            mentale</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== -->
+    <!-- SECTION 5 : TÉMOIGNAGES -->
+    <!-- ===================== -->
+  
+    
+
+    <section class="container my-5">
+     
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Quelques témoignages de clients qui nous ont fait confiance</h2>
+            <p class="text-muted">Ils partagent leur expérience ✨</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Témoignage 1 - avec PHOTO réelle -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text fst-italic">
+                        "Si vous envisagez une pratique de groupe, je vous conseille de mettre en place votre système de dossiers électroniques et de vous y habituer. Simple Practice a été excellent."
+                    </p>
+                    <div class="d-flex align-items-center mt-3">
+                        <!-- Photo du témoin (image réelle) -->
+                        <img src="images/8.jpg" 
+                             alt="Didier Drogbo" 
+                             class="client-photo me-3">
+                        <div class="client-info">
+                            <strong>Didier Drogbo</strong><br>
+                            <small class="text-muted">Jakarta, Indonésie</small>
+                        </div>
+                    </div>
+                    <!-- ÉTOILES EN BAS de la carte -->
+                    <div class="star-rating-bottom">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="rating-value">4.90</span>
+                        <span class="text-muted ms-1" style="font-size:0.75rem;">(5 étoiles)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Témoignage 2 -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text fst-italic">
+                        "C'est tout ce que je voulais sans le savoir. J'adore que ce système me permette de rester organisée et efficace pendant ma transition."
+                    </p>
+                    <div class="d-flex align-items-center mt-3">
+                        <img src="images/7.jpg" 
+                             alt="Sisco Junta" 
+                             class="client-photo me-3">
+                        <div class="client-info">
+                            <strong>Sisco Junta</strong><br>
+                            <small class="text-muted">Canberra, Australie</small>
+                        </div>
+                    </div>
+                    <div class="star-rating-bottom">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="rating-value">4.90</span>
+                        <span class="text-muted ms-1" style="font-size:0.75rem;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Témoignage 3  -->
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text fst-italic">
+                        "Je vais au bureau un jour par semaine, et quelques autres jours, je vois des clients depuis chez moi. J'utilise la plateforme de télésanté SimplePractice."
+                    </p>
+                    <div class="d-flex align-items-center mt-3">
+                        <img src="images/5.jpg" 
+                             alt="Jimmy Sullivan" 
+                             class="client-photo me-3">
+                        <div class="client-info">
+                            <strong>Jimmy Sullivan</strong><br>
+                            <small class="text-muted">Kuala Lumpur, Malaisie</small>
+                        </div>
+                    </div>
+                    <div class="star-rating-bottom">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        <span class="rating-value">5.00</span>
+                        <span class="text-muted ms-1" style="font-size:0.75rem;">(parfait)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Badge de moyenne générale (en bas du bloc) -->
+        <div class="text-center mt-5">
+            <span class="badge-custom">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                ★★★★★ 5.00 de moyenne (clients vérifiés)
+            </span>
+        </div>
+    </section>
+
+    <!-- Optionnel: Bootstrap JS bundle (pour le responsive et interactions, non obligatoire ici) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+    <!-- ===================== -->
+    <!-- SECTION 6 : ESSAI GRATUIT + FOOTER -->
+    <!-- ===================== -->
+    <section class="py-5" style="background: linear-gradient(120deg, #eef2f9 0%, #ffffff 100%);">
+        <div class="container text-center">
+            <h2 class="fw-bold display-6">Consultez votre santé et celle de votre famille avec Healthshimi</h2>
+            <div class="bg-white d-inline-block px-5 py-4 rounded-5 shadow mt-4">
+                <span class="fs-2 fw-bold text-primary">Obtenez 14 jours d'essai gratuit</span>
+                <div class="text-muted">Carte de crédit non requise</div>
+            </div>
+            <p class="mt-4 text-secondary">Nous savons à quel point l'expérience client est importante pour une
+                entreprise et c'est pourquoi nous nous efforçons de l'excellence.</p>
+            <a href="#" class="btn btn-primary-custom px-5 py-3 mt-2">Commencer l'essai gratuit →</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white pt-5 pb-4 mt-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h4 class="fw-bold text-white">Healthshimi</h4>
+                    <p class="text-white-50 small">Nous savons à quel point l'expérience client est importante pour une
+                        entreprise et c'est pourquoi nous nous efforçons.</p>
+                    <div class="mt-2">
+                        <i class="fab fa-twitter me-3 text-white-50 fa-lg"></i>
+                        <i class="fab fa-linkedin me-3 text-white-50 fa-lg"></i>
+                        <i class="fab fa-instagram text-white-50 fa-lg"></i>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <h6 class="fw-bold">Ressources</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Science des données</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Cas d'usage professionnel</a>
+                        </li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Rôles des données</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Blog</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Gestion</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Politique de
+                                confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h6 class="fw-bold">Entreprise</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#" class="text-white-50 text-decoration-none small">À propos</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Contactez-nous</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Soutenez-nous</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Communauté</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="fw-bold">Programmes</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Modules d'apprentissage</a>
+                        </li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Partenariat</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Événements</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none small">Analyste de données</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 opacity-25">
+            <div class="text-center text-white-50 small">
+                plateforme, Inc. Copyright © 2023 Healthshimi
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS PERSONNALISÉ -->
+    <script>
+        // Animation au scroll
+        window.addEventListener("scroll", function () {
+            let elements = document.querySelectorAll(".card-custom, .stat-card, .testimonial-card");
+
+            elements.forEach(el => {
+                let position = el.getBoundingClientRect().top;
+                let screen = window.innerHeight;
+
+                if (position < screen - 50) {
+                    el.style.opacity = "1";
+                    el.style.transform = "translateY(0)";
+                }
+            });
+        });
+
+        // Initialisation des animations
+        document.addEventListener("DOMContentLoaded", function () {
+            let elements = document.querySelectorAll(".card-custom, .stat-card, .testimonial-card");
+            elements.forEach(el => {
+                el.style.opacity = "1";
+                el.style.transform = "translateY(0)";
+            });
+
+            console.log("Healthshimi - Site de santé mentale en ligne");
+        });
+    </script>
+
+</body>
+
+</html>
